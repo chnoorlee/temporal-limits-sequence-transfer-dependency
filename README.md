@@ -7,15 +7,19 @@ transfer for cancer dependency prediction under unseen similarity components*
 ## What is included
 
 - `code/` — analysis, campaign, aggregation and diagnostic scripts.
-- `protocols/` — the frozen v1.4 protocol, analysis locks and the diagnostic-scope
-  note.
+- `protocols/` — the frozen v1.4 protocol, analysis locks (including the
+  scale-specific locks `diagnostic_lock_scale_t*_henry.json`) and the
+  diagnostic-scope note.
 - `results/campaign/` — campaign metrics, consensus predictions and consensus
   evidence arrays for the 24Q4 development campaign.
 - `results/diagnostics/` — distance strata, learned coefficients, solver audits,
   temporal diagnostics and the protein-length probe.
 - `results/sensitivity/` — 20/40/50% identity sensitivity reports.
-- `results/embedding_t33/` — exploratory ESM-2 t33-650M probe report.
+- `results/embedding_t33/` — legacy exploratory ESM-2 t33-650M probe report
+  (pre-chunked pooling; superseded by `results/scale/`).
 - `results/layers/` — ESM-2 t6 hidden-layer (2, 4, 6) probe reports.
+- `results/scale/` — ESM-2 8M/35M/150M/650M representation-scale probe
+  (same residue-chunked pooling and folds).
 - `results/diagnostics/go/` — GO-term enrichment of residual tails.
 - `results/diagnostics/lineage/` — lineage-stratified residual probe.
 - `results/diagnostics/exploratory/` — wider-grid, James–Stein shrinkage and
@@ -45,7 +49,8 @@ the official sources.
 5. Rebuild the MMseqs2 component manifests with the scripts referenced in
    `protocols/FAMILY_TRANSFER_PROTOCOL.md`.
 6. Run the diagnostic campaign with `code/run_family_inductive_diagnostic.py`
-   using the locked grid, then aggregate with
+   using the locked grid (the `_henry` variant carries the second host's
+   identity block), then aggregate with
    `code/aggregate_family_inductive_diagnostic.py`. The original 45-job campaign
    and its temporal validator are the primary evidence; the diagnostic re-run is a
    post-review reproduction used for the additional analyses.
@@ -55,6 +60,10 @@ the official sources.
    regenerate the diagnostic tables. Layer embeddings can be regenerated with
    `code/embed_t6_layers.py`; the large layer arrays are not included in this
    bundle.
+8. Regenerate the representation-scale probe with `code/embed_esm_scale.py`
+   (pinned checkpoints), `code/make_scale_lock.py` and the five-fold
+   `code/run_family_inductive_diagnostic_henry.py`; aggregate each scale with
+   `code/scale_analysis.py`. The resulting reports are in `results/scale/`.
 
 ## Diagnostic provenance
 
