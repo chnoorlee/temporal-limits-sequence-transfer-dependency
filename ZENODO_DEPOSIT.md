@@ -2,8 +2,9 @@
 
 1. Edit `CITATION.cff` and `README.md`: replace author TODOs with the final author
    list and affiliations.
-2. Create a public GitHub repository (suggested name:
-   `temporal-limits-sequence-transfer-dependency`) and push this directory.
+2. Update the existing public repository
+   `https://github.com/chnoorlee/temporal-limits-sequence-transfer-dependency`
+   with this directory.
 3. In GitHub, create a release tag, e.g. `v1.0.0`.
 4. Connect the repository to Zenodo (or upload the release ZIP manually), archive
    the release, and copy the DOI.

@@ -1,8 +1,9 @@
-# Reproducibility bundle — temporal limits of sequence transfer
+# Reproducibility bundle — temporal persistence and distance adaptation
 
-This bundle accompanies the manuscript *Temporal limits of protein-sequence
-transfer for cancer dependency prediction under unseen similarity components*
-(Briefings in Bioinformatics, revision).
+This bundle accompanies the manuscript *Temporal persistence and the limits of
+distance adaptation in frozen protein-language-model transfer for cancer
+dependency prediction under unseen similarity components* (Briefings in
+Bioinformatics, revision).
 
 ## What is included
 
@@ -20,6 +21,8 @@ transfer for cancer dependency prediction under unseen similarity components*
 - `results/layers/` — ESM-2 t6 hidden-layer (2, 4, 6) probe reports.
 - `results/scale/` — ESM-2 8M/35M/150M/650M representation-scale probe
   (same residue-chunked pooling and folds).
+- `results/four_base/` — four-base stack probe at 8M and 650M (adds the matched
+  mean-only neural prediction as a fourth base; inner-validation fit).
 - `results/diagnostics/go/` — GO-term enrichment of residual tails.
 - `results/diagnostics/lineage/` — lineage-stratified residual probe.
 - `results/diagnostics/exploratory/` — wider-grid, James–Stein shrinkage and
@@ -64,6 +67,11 @@ the official sources.
    (pinned checkpoints), `code/make_scale_lock.py` and the five-fold
    `code/run_family_inductive_diagnostic_henry.py`; aggregate each scale with
    `code/scale_analysis.py`. The resulting reports are in `results/scale/`.
+9. Regenerate the four-base probe with `code/run_family_inductive_fourbase.py`
+   (the diagnostic runner with the inner/outer dump hook), then
+   `code/four_base_inner.py`; the reports are in `results/four_base/`.
+   `code/four_base_probe.py` is the outer-cohort cross-fit diagnostic used to
+   check direction, not the manuscript estimate.
 
 ## Diagnostic provenance
 
@@ -76,8 +84,8 @@ with the locked headline metrics is reported in the manuscript.
 ## License
 
 Code is released under the MIT License. Derived artifacts are released under
-CC BY 4.0 unless a source-data restriction applies. Author approval is required
-before publication of the deposit.
+CC BY 4.0 unless a source-data restriction applies. The repository is public;
+author-approved metadata and the archival DOI will be added before submission.
 
 ## Citation
 
