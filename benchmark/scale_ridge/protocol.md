@@ -1,0 +1,19 @@
+# Retrospective 24Q4 ESM-2 Ridge scale sensitivity analysis
+
+This protocol fixes the analysis before fitting or scoring the added 35M and 150M matched-subset models. Prior single-split scale diagnostics and the published-draft S18 endpoint scores were already known. The analysis uses one previously examined release and is retrospective. The time and SHA-256 of the protocol and executable are recorded by the workstation before the first run. The compute host has a different system date.
+
+## Cohort and estimation
+
+Use the exact S18 match manifest: 17,765 of 17,768 24Q4 genes, 11,574 sequence components and 1,103 development cell models. Take the finite-cell mean per gene from the original matrix using the archived target implementation. Use raw cached residue-chunked 8M, 35M, 150M and 650M ESM-2 final-layer embeddings (320, 480, 640 and 1,280 elements). Verify row order and finite entries. For the added sizes, verify embedding and roster digests and input FASTA against their extraction manifests. Use the S18 code's float64 row-wise L2 normalization, followed by standardization fitted on the training partition at every fit.
+
+Retain the original 30% identity / 80% bidirectional coverage connected-component assignments for full-roster split seeds 42, 43 and 44 before restricting to matched genes. Use five outer test folds for each seed. For outer fold k, use fold (k+1) mod 5 as the inner validation fold and the three remaining folds for inner training. For each representation and fold, use the archived Ridge and selection implementations (penalty 0.1, 1, 10, 100; maximize validation R², then the archived MSE and configuration tie-break). Refit the selected penalty on all four outer-training folds and predict the outer test fold. The deterministic Ridge head has no training seed.
+
+## Reporting and acceptance
+
+Report R², MSE and Pearson correlation for all four sizes per split, and score the per-gene average prediction against the per-gene average of the three outer-training means for consensus R². Report all three adjacent-size consensus differences (larger minus smaller) regardless of sign, with nominal percentile intervals from 5,000 paired component resamples, seed 260206, using the S18 scoring implementation. These intervals condition on these data and fits. Describe whether ordering holds in each of the three splits; no inferential test on three independent experiments and no mechanistic attribution to parameter count. The extension assesses Ridge only. No 26Q3 data or neural retraining enter this analysis.
+
+Verify the existing S18 input lock and independent local S18 OOF artifact digest (77bb9cbf47d1e495326fddb9229782258d1a3c67308fe3c980f15b2f4855ca88). Require identical retained genes, components, fold membership and seeds, matched targets and outer-training references within absolute 1e-12, and no inner or outer cross-fold component overlap. Refit both endpoint models. Require identical endpoint penalty selections for each fold and maximum absolute per-gene endpoint prediction difference <=1e-8 against the archived S18 predictions. Abort and report the mismatch if an acceptance check fails. Save all gene-wise predictions, fold and reference arrays, selection traces, machine-readable scores and contrasts, input digests and endpoint checks.
+
+## Reproduction
+
+The executable imports the hash-checked original benchmark modules. Set ROOT to the benchmark root containing code, data/processed, results/family_holdout_v1, supplemental_baselines and supplemental_prott5 (including its existing run_01). With this extension's files together, run `python run_scale_ridge.py --root "$ROOT" --out results` in its numerical Python environment. The destination must be a new directory. The protocol/input lock includes only public-facing logical paths, never credentials.

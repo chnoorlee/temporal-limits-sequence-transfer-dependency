@@ -22,6 +22,7 @@ The raw replay checks the file identity, 258/183/75 rosters, 258-model historica
 | Random and component splits, AAC, dipeptides and ESM-2 | [Fitting, scoring, predictions and full-precision report](BiB_revision_20261206/Evidence/supplemental_baselines/) |
 | Exact sequence match and ProtT5 versus ESM-2 Ridge | [Matching, fitting, release metadata and results](BiB_revision_20261206/Evidence/prott5/) |
 | Single-seed ESM-2 size and four-base temporal extension | [Frozen predictions, scoring code and public metrics](BiB_revision_20261206/Evidence/Temporal_26Q3/) |
+| Three-split 24Q4 ESM-2 Ridge scale sensitivity on the matched S18 cohort | [Four-scale predictions, tuning records and paired interval replay](scale_ridge/) |
 | UniProt/Pfam representation | [Code, release metadata, match manifest, predictions and report](BiB_revision_20261209/Baseline/) |
 | ProtT5 neural mean head | [Protocol, code, all 45 fold receipts and out-of-fold predictions](BiB_revision_20261209/Neural/) |
 | 258/183 sensitivity and cross-model comparisons | [Original campaign and matched Ridge](BiB_revision_20261209/Temporal/) and [matched neural head](BiB_revision_20261209/Neural/Temporal/) |
