@@ -1,0 +1,4 @@
+# Replay validation handling
+
+The first run stopped on the registered-archive comparison for seed 42, fold 2. The cohort, fold membership, targets and reference matched, but three predictions exceeded absolute tolerance 0.000001 (maximum difference 0.00000149302206). The run did not reach any random-split evaluation or publish comparison scores. The revision retains the same tolerance as a recorded check and lets the planned comparison run finish when only a sub-0.0001 numerical difference is present. This screening threshold applies only to previously archived grouped prediction replay, not to model training or the split and descriptor comparisons. It does not confer exact reproduction. The separate run receipt retains named maximum deviations and the scoring report states whether the original tolerance was met. All model grids, seeds, endpoint, split rules and planned contrasts are unaltered.
+

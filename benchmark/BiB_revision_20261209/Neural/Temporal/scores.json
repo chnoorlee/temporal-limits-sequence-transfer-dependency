@@ -1,0 +1,545 @@
+{
+  "scope": "subsequent retrospective DepMap 26Q3 transfer of 24Q4-only frozen OOF predictors",
+  "no_26q3_fitting_selection_or_calibration": true,
+  "later_release_cohorts_previously_examined_for_other_models": true,
+  "lock_sha256": "1567ed37c3ca40e4600964de82fde15f333bc98cac059b5cf6a32b98d0b28b12",
+  "raw_sha256": "1e0c492944a7297c0eda179081a1e81a1cfe41a97628facd7eddbdda1a7504ee",
+  "replayed_258_max_gene_mean_error": 0.0,
+  "frozen_24q4_oof_sha256": "82b3829ef3ddffd3d06c4cd76cd6bb240659468f2428c7216e0b4e5267140556",
+  "bootstrap": {
+    "unit": "sequence component",
+    "replicates": 5000,
+    "seed": 20261029
+  },
+  "cohorts": {
+    "258": {
+      "model_count": 258,
+      "genes": 17067,
+      "components": 11431,
+      "ridge_same_gene_and_reference_identity": true,
+      "metrics": {
+        "prott5_decomp_mean_only": {
+          "n_genes": 17067,
+          "mse": 0.08543809684177935,
+          "mae": 0.16394918535374464,
+          "pearson": 0.6711710730175019,
+          "spearman": 0.44558856586654805,
+          "r2_vs_frozen_consensus_global": 0.4505549740980831,
+          "sse": 1458.171998798647,
+          "reference_sse": 2653.8997170918965
+        },
+        "prott5_ridge": {
+          "n_genes": 17067,
+          "mse": 0.09793660210363131,
+          "mae": 0.19743831704188802,
+          "pearson": 0.6112413271601205,
+          "spearman": 0.38654409904955067,
+          "r2_vs_frozen_consensus_global": 0.3701781656112225,
+          "sse": 1671.4839881026758,
+          "reference_sse": 2653.8997170918965
+        }
+      },
+      "contrasts": {
+        "prott5_decomp_mean_only_minus_prott5_ridge": {
+          "delta_r2": 0.08037680848686014,
+          "ci95": [
+            0.06971563213415446,
+            0.09133431638674787
+          ]
+        }
+      },
+      "seed_sensitivity": [
+        {
+          "split_seed": 42,
+          "training_seed": 42,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.08735717200056023,
+            "mae": 0.1662620421647444,
+            "pearson": 0.6627270723730297,
+            "spearman": 0.4270832470180105,
+            "r2_vs_frozen_consensus_global": 0.43822375743457986,
+            "sse": 1490.9248545335613,
+            "reference_sse": 2653.9478560450866
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09871827711771275,
+            "mae": 0.19930753426263256,
+            "pearson": 0.6079355532594616,
+            "spearman": 0.3832156337993285,
+            "r2_vs_frozen_consensus_global": 0.3651627963487082,
+            "sse": 1684.824835568004,
+            "reference_sse": 2653.9478560450866
+          },
+          "delta_r2": 0.07306096108587168
+        },
+        {
+          "split_seed": 42,
+          "training_seed": 43,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.08847513445998324,
+            "mae": 0.16729095604263133,
+            "pearson": 0.65842769737529,
+            "spearman": 0.4138228760545007,
+            "r2_vs_frozen_consensus_global": 0.43103436776683934,
+            "sse": 1510.005119828534,
+            "reference_sse": 2653.9478560450866
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09871827711771275,
+            "mae": 0.19930753426263256,
+            "pearson": 0.6079355532594616,
+            "spearman": 0.3832156337993285,
+            "r2_vs_frozen_consensus_global": 0.3651627963487082,
+            "sse": 1684.824835568004,
+            "reference_sse": 2653.9478560450866
+          },
+          "delta_r2": 0.06587157141813116
+        },
+        {
+          "split_seed": 42,
+          "training_seed": 44,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.08984380255717474,
+            "mae": 0.17009195241693204,
+            "pearson": 0.6501351799922207,
+            "spearman": 0.42893927954129246,
+            "r2_vs_frozen_consensus_global": 0.4222327410274288,
+            "sse": 1533.3641782433017,
+            "reference_sse": 2653.9478560450866
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09871827711771275,
+            "mae": 0.19930753426263256,
+            "pearson": 0.6079355532594616,
+            "spearman": 0.3832156337993285,
+            "r2_vs_frozen_consensus_global": 0.3651627963487082,
+            "sse": 1684.824835568004,
+            "reference_sse": 2653.9478560450866
+          },
+          "delta_r2": 0.05706994467872062
+        },
+        {
+          "split_seed": 43,
+          "training_seed": 42,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.0880684826262374,
+            "mae": 0.16974869419850092,
+            "pearson": 0.6621194085789394,
+            "spearman": 0.41300798022992835,
+            "r2_vs_frozen_consensus_global": 0.4336555765539467,
+            "sse": 1503.064792981994,
+            "reference_sse": 2653.9765039730587
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09912758590543332,
+            "mae": 0.19938870200124184,
+            "pearson": 0.6064688516877791,
+            "spearman": 0.38489378829966453,
+            "r2_vs_frozen_consensus_global": 0.36253749567286875,
+            "sse": 1691.8105086480307,
+            "reference_sse": 2653.9765039730587
+          },
+          "delta_r2": 0.07111808088107796
+        },
+        {
+          "split_seed": 43,
+          "training_seed": 43,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.08877651871769252,
+            "mae": 0.16867575842861182,
+            "pearson": 0.6574726995220859,
+            "spearman": 0.42149002420418663,
+            "r2_vs_frozen_consensus_global": 0.4291023893065188,
+            "sse": 1515.1488449548576,
+            "reference_sse": 2653.9765039730587
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09912758590543332,
+            "mae": 0.19938870200124184,
+            "pearson": 0.6064688516877791,
+            "spearman": 0.38489378829966453,
+            "r2_vs_frozen_consensus_global": 0.36253749567286875,
+            "sse": 1691.8105086480307,
+            "reference_sse": 2653.9765039730587
+          },
+          "delta_r2": 0.06656489363365004
+        },
+        {
+          "split_seed": 43,
+          "training_seed": 44,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.0909074361024515,
+            "mae": 0.1717309242850106,
+            "pearson": 0.6445785378506029,
+            "spearman": 0.42501368398241235,
+            "r2_vs_frozen_consensus_global": 0.4153990400299755,
+            "sse": 1551.5172119605395,
+            "reference_sse": 2653.9765039730587
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09912758590543332,
+            "mae": 0.19938870200124184,
+            "pearson": 0.6064688516877791,
+            "spearman": 0.38489378829966453,
+            "r2_vs_frozen_consensus_global": 0.36253749567286875,
+            "sse": 1691.8105086480307,
+            "reference_sse": 2653.9765039730587
+          },
+          "delta_r2": 0.05286154435710677
+        },
+        {
+          "split_seed": 44,
+          "training_seed": 42,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.08995624668736035,
+            "mae": 0.168539601220699,
+            "pearson": 0.650881058739415,
+            "spearman": 0.4169477422376545,
+            "r2_vs_frozen_consensus_global": 0.4214983212990685,
+            "sse": 1535.2832622131796,
+            "reference_sse": 2653.8959500701403
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09945083461066431,
+            "mae": 0.200221151116469,
+            "pearson": 0.6042892572477945,
+            "spearman": 0.3798582986579484,
+            "r2_vs_frozen_consensus_global": 0.36043935925394943,
+            "sse": 1697.3273943002075,
+            "reference_sse": 2653.8959500701403
+          },
+          "delta_r2": 0.06105896204511907
+        },
+        {
+          "split_seed": 44,
+          "training_seed": 43,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.08936312791441171,
+            "mae": 0.1679802205906711,
+            "pearson": 0.6549730279624734,
+            "spearman": 0.4166545596497641,
+            "r2_vs_frozen_consensus_global": 0.42531262234491274,
+            "sse": 1525.1605041152654,
+            "reference_sse": 2653.8959500701403
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09945083461066431,
+            "mae": 0.200221151116469,
+            "pearson": 0.6042892572477945,
+            "spearman": 0.3798582986579484,
+            "r2_vs_frozen_consensus_global": 0.36043935925394943,
+            "sse": 1697.3273943002075,
+            "reference_sse": 2653.8959500701403
+          },
+          "delta_r2": 0.0648732630909633
+        },
+        {
+          "split_seed": 44,
+          "training_seed": 44,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17067,
+            "mse": 0.09144701998782791,
+            "mae": 0.17263265723451088,
+            "pearson": 0.6419198639768671,
+            "spearman": 0.42413901831808526,
+            "r2_vs_frozen_consensus_global": 0.4119112732769308,
+            "sse": 1560.726290132259,
+            "reference_sse": 2653.8959500701403
+          },
+          "prott5_ridge": {
+            "n_genes": 17067,
+            "mse": 0.09945083461066431,
+            "mae": 0.200221151116469,
+            "pearson": 0.6042892572477945,
+            "spearman": 0.3798582986579484,
+            "r2_vs_frozen_consensus_global": 0.36043935925394943,
+            "sse": 1697.3273943002075,
+            "reference_sse": 2653.8959500701403
+          },
+          "delta_r2": 0.05147191402298135
+        }
+      ]
+    },
+    "183": {
+      "model_count": 183,
+      "genes": 17489,
+      "components": 11493,
+      "ridge_same_gene_and_reference_identity": true,
+      "metrics": {
+        "prott5_decomp_mean_only": {
+          "n_genes": 17489,
+          "mse": 0.08596910360064962,
+          "mae": 0.16489166548149686,
+          "pearson": 0.6688824199415166,
+          "spearman": 0.4336530376025009,
+          "r2_vs_frozen_consensus_global": 0.44743638311067546,
+          "sse": 1503.5136528717612,
+          "reference_sse": 2720.9783759123375
+        },
+        "prott5_ridge": {
+          "n_genes": 17489,
+          "mse": 0.0990426819316115,
+          "mae": 0.19976646441464008,
+          "pearson": 0.6068198590770355,
+          "spearman": 0.37530558580647516,
+          "r2_vs_frozen_consensus_global": 0.36340638366111044,
+          "sse": 1732.1574643019535,
+          "reference_sse": 2720.9783759123375
+        }
+      },
+      "contrasts": {
+        "prott5_decomp_mean_only_minus_prott5_ridge": {
+          "delta_r2": 0.08402999944956505,
+          "ci95": [
+            0.06968517790937016,
+            0.1005862673075283
+          ]
+        }
+      },
+      "seed_sensitivity": [
+        {
+          "split_seed": 42,
+          "training_seed": 42,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.08797854412892794,
+            "mae": 0.16726501341796413,
+            "pearson": 0.6601088300871781,
+            "spearman": 0.4152616254223919,
+            "r2_vs_frozen_consensus_global": 0.4345287253153366,
+            "sse": 1538.6567582708208,
+            "reference_sse": 2721.0166584126787
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.09991302411056473,
+            "mae": 0.20178017869539466,
+            "pearson": 0.6032406957253659,
+            "spearman": 0.3719167992317586,
+            "r2_vs_frozen_consensus_global": 0.3578213226783368,
+            "sse": 1747.378878669666,
+            "reference_sse": 2721.0166584126787
+          },
+          "delta_r2": 0.07670740263699982
+        },
+        {
+          "split_seed": 42,
+          "training_seed": 43,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.08896106314789348,
+            "mae": 0.16803934669693435,
+            "pearson": 0.6563136076763146,
+            "spearman": 0.4057484524055111,
+            "r2_vs_frozen_consensus_global": 0.4282137051299356,
+            "sse": 1555.8400333935092,
+            "reference_sse": 2721.0166584126787
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.09991302411056473,
+            "mae": 0.20178017869539466,
+            "pearson": 0.6032406957253659,
+            "spearman": 0.3719167992317586,
+            "r2_vs_frozen_consensus_global": 0.3578213226783368,
+            "sse": 1747.378878669666,
+            "reference_sse": 2721.0166584126787
+          },
+          "delta_r2": 0.07039238245159884
+        },
+        {
+          "split_seed": 42,
+          "training_seed": 44,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.09022094921503813,
+            "mae": 0.17077580465020079,
+            "pearson": 0.6485639364350008,
+            "spearman": 0.4190338486282329,
+            "r2_vs_frozen_consensus_global": 0.42011594234698135,
+            "sse": 1577.874180821802,
+            "reference_sse": 2721.0166584126787
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.09991302411056473,
+            "mae": 0.20178017869539466,
+            "pearson": 0.6032406957253659,
+            "spearman": 0.3719167992317586,
+            "r2_vs_frozen_consensus_global": 0.3578213226783368,
+            "sse": 1747.378878669666,
+            "reference_sse": 2721.0166584126787
+          },
+          "delta_r2": 0.06229461966864458
+        },
+        {
+          "split_seed": 43,
+          "training_seed": 42,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.0886100721372799,
+            "mae": 0.17062174268794905,
+            "pearson": 0.6595796395941496,
+            "spearman": 0.4050431419117003,
+            "r2_vs_frozen_consensus_global": 0.4304959037447331,
+            "sse": 1549.7015516088886,
+            "reference_sse": 2721.142063417699
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.10039929910638433,
+            "mae": 0.20196575233685185,
+            "pearson": 0.6016337522386779,
+            "spearman": 0.37389553962451144,
+            "r2_vs_frozen_consensus_global": 0.3547255890542511,
+            "sse": 1755.8833420715553,
+            "reference_sse": 2721.142063417699
+          },
+          "delta_r2": 0.07577031469048201
+        },
+        {
+          "split_seed": 43,
+          "training_seed": 43,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.08927442473325312,
+            "mae": 0.1695818825728552,
+            "pearson": 0.655319643131782,
+            "spearman": 0.41253880429991285,
+            "r2_vs_frozen_consensus_global": 0.4262260559087174,
+            "sse": 1561.320414159864,
+            "reference_sse": 2721.142063417699
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.10039929910638433,
+            "mae": 0.20196575233685185,
+            "pearson": 0.6016337522386779,
+            "spearman": 0.37389553962451144,
+            "r2_vs_frozen_consensus_global": 0.3547255890542511,
+            "sse": 1755.8833420715553,
+            "reference_sse": 2721.142063417699
+          },
+          "delta_r2": 0.07150046685446632
+        },
+        {
+          "split_seed": 43,
+          "training_seed": 44,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.09152790018681613,
+            "mae": 0.17318819298655416,
+            "pearson": 0.641928253695342,
+            "spearman": 0.41271114427936473,
+            "r2_vs_frozen_consensus_global": 0.4117427870132069,
+            "sse": 1600.7314463672271,
+            "reference_sse": 2721.142063417699
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.10039929910638433,
+            "mae": 0.20196575233685185,
+            "pearson": 0.6016337522386779,
+            "spearman": 0.37389553962451144,
+            "r2_vs_frozen_consensus_global": 0.3547255890542511,
+            "sse": 1755.8833420715553,
+            "reference_sse": 2721.142063417699
+          },
+          "delta_r2": 0.05701719795895577
+        },
+        {
+          "split_seed": 44,
+          "training_seed": 42,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.0906208040457196,
+            "mae": 0.16968054911781388,
+            "pearson": 0.6480320285687163,
+            "spearman": 0.4042129722013492,
+            "r2_vs_frozen_consensus_global": 0.41752090399644726,
+            "sse": 1584.8672419555896,
+            "reference_sse": 2720.899776197158
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.10031497379208215,
+            "mae": 0.20200798086224353,
+            "pearson": 0.6008899250886008,
+            "spearman": 0.3691831288597401,
+            "r2_vs_frozen_consensus_global": 0.35521014335127077,
+            "sse": 1754.408576649725,
+            "reference_sse": 2720.899776197158
+          },
+          "delta_r2": 0.06231076064517649
+        },
+        {
+          "split_seed": 44,
+          "training_seed": 43,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.08986080790896941,
+            "mae": 0.1688490404442065,
+            "pearson": 0.6527673123471982,
+            "spearman": 0.40732596786238756,
+            "r2_vs_frozen_consensus_global": 0.4224058955539828,
+            "sse": 1571.5756695199661,
+            "reference_sse": 2720.899776197158
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.10031497379208215,
+            "mae": 0.20200798086224353,
+            "pearson": 0.6008899250886008,
+            "spearman": 0.3691831288597401,
+            "r2_vs_frozen_consensus_global": 0.35521014335127077,
+            "sse": 1754.408576649725,
+            "reference_sse": 2720.899776197158
+          },
+          "delta_r2": 0.06719575220271201
+        },
+        {
+          "split_seed": 44,
+          "training_seed": 44,
+          "prott5_decomp_mean_only": {
+            "n_genes": 17489,
+            "mse": 0.09190079306257412,
+            "mae": 0.17353683805593245,
+            "pearson": 0.6399523936657461,
+            "spearman": 0.4122224276452743,
+            "r2_vs_frozen_consensus_global": 0.40929357856843895,
+            "sse": 1607.2529698713588,
+            "reference_sse": 2720.899776197158
+          },
+          "prott5_ridge": {
+            "n_genes": 17489,
+            "mse": 0.10031497379208215,
+            "mae": 0.20200798086224353,
+            "pearson": 0.6008899250886008,
+            "spearman": 0.3691831288597401,
+            "r2_vs_frozen_consensus_global": 0.35521014335127077,
+            "sse": 1754.408576649725,
+            "reference_sse": 2720.899776197158
+          },
+          "delta_r2": 0.054083435217168185
+        }
+      ]
+    }
+  },
+  "panel_predictions_sha256": "28afa753e81959195126fd32cb9e50cbed536c229fa9cfc4282c00f530ec1702"
+}

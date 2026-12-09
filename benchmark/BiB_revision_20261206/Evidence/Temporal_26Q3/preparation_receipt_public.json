@@ -1,0 +1,562 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "scale": {
+    "t6": {
+      "historical_metrics_source": {
+        "sha256": "84ced38a63e78233862e152b048fdf565fb326a7cc779539fcb014b47ef5071a",
+        "bytes": 1600
+      },
+      "development_checks": {
+        "registered_method": {
+          "replayed_r2": 0.2508728425477529,
+          "historical_r2": 0.2508728425477528
+        },
+        "mean_only_alone": {
+          "replayed_r2": 0.2737586942378767,
+          "historical_r2": 0.2737586942378768
+        },
+        "four_base_static_inner_fit": {
+          "replayed_r2": 0.285451515729665,
+          "historical_r2": 0.2854515157296651
+        },
+        "four_base_adaptive_inner_fit": {
+          "replayed_r2": 0.28545985857091405,
+          "historical_r2": 0.2854598585709138
+        }
+      },
+      "jobs": [
+        {
+          "run_id": "fourbase-t6-of0-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 0,
+            "pilot": false,
+            "run_id": "fourbase-t6-of0-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t6-of0-ss42-ts42.npz": {
+              "sha256": "77345efb8c2d9dd758ade26d25b563da496fe02026bbc7c83eace8fc937e05ea",
+              "bytes": 338133
+            },
+            "predictions.npz": {
+              "sha256": "1901889ba7f34853ff6adaa02eb64683f9f53d647ddcbcd953ace9d672335336",
+              "bytes": 58761993
+            },
+            "completion.json": {
+              "sha256": "7b40824abd3ab8fb1f4ccc1cda1844743c9e840f547f829c9b11bc6f6f50a400",
+              "bytes": 10576
+            },
+            "run-manifest.json": {
+              "sha256": "b33f9e4f5c1979547994883e67b6aa6c948e715117b2ced1b0708b36909df4f1",
+              "bytes": 579613
+            }
+          },
+          "static_weights": [
+            0.01786855646389563,
+            0.24067825956580288,
+            2.5089115897672376e-18,
+            0.7414531839703016
+          ],
+          "adaptive_near_weights": [
+            0.0003402268710411342,
+            0.2527183052725099,
+            6.2572970791635336e-18,
+            0.746941467856449
+          ],
+          "adaptive_far_weights": [
+            0.04790667278178467,
+            0.22901872907578,
+            2.4447488440127244e-19,
+            0.7230745981424354
+          ]
+        },
+        {
+          "run_id": "fourbase-t6-of1-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 1,
+            "pilot": false,
+            "run_id": "fourbase-t6-of1-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t6-of1-ss42-ts42.npz": {
+              "sha256": "f903c92ab1c75ba4bc5c10a1b57a3d9b2470f455b76273b64d69d11b9f001c65",
+              "bytes": 336226
+            },
+            "predictions.npz": {
+              "sha256": "ad4acc75bc63fb902b9da56d3f1f52a28238a53a31264b33b52da5ac6df83b58",
+              "bytes": 58709704
+            },
+            "completion.json": {
+              "sha256": "1ab9eb2e0d67cac4c94350ed6a130fdb1eefe034642937a94e0f4ea033ef0523",
+              "bytes": 10576
+            },
+            "run-manifest.json": {
+              "sha256": "700e217c450083554799d4a48f76849f79cb0343284d0ca50b139d726f38fd0a",
+              "bytes": 579701
+            }
+          },
+          "static_weights": [
+            0.0,
+            0.24102326020413872,
+            0.05166800972267647,
+            0.707308730073185
+          ],
+          "adaptive_near_weights": [
+            6.830473686658678e-18,
+            0.24197492593036013,
+            0.0451350104533511,
+            0.7128900636162888
+          ],
+          "adaptive_far_weights": [
+            1.723881454251952e-17,
+            0.24197492593036013,
+            0.060772066081929595,
+            0.6972530079877103
+          ]
+        },
+        {
+          "run_id": "fourbase-t6-of2-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 2,
+            "pilot": false,
+            "run_id": "fourbase-t6-of2-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t6-of2-ss42-ts42.npz": {
+              "sha256": "3bab3ba9c3815fffb126c75511c1b2e2ab39d326fd2ec6d48e3647c99dd18a28",
+              "bytes": 339700
+            },
+            "predictions.npz": {
+              "sha256": "52861ba6344c03413e065b1b6003df62a96bc34d4a75811c7d9f560fff41a570",
+              "bytes": 58771497
+            },
+            "completion.json": {
+              "sha256": "cda30a4ffd627e47a4f22f42ec0c4765d3e81be5c4d8992f0e93baaf9cd218ee",
+              "bytes": 10576
+            },
+            "run-manifest.json": {
+              "sha256": "612f149f2466b4d9b25e033e0b25134cab486d3cfd6943ca9ef6cba01f4d3dca",
+              "bytes": 580361
+            }
+          },
+          "static_weights": [
+            0.027591792549315413,
+            0.32934281028449247,
+            0.0002710493860500523,
+            0.642794347780142
+          ],
+          "adaptive_near_weights": [
+            0.023057819565632735,
+            0.3311122290004557,
+            0.006328695605877398,
+            0.6395012558280341
+          ],
+          "adaptive_far_weights": [
+            0.03611010884709833,
+            0.32101991720748974,
+            0.0,
+            0.6428699739454119
+          ]
+        },
+        {
+          "run_id": "fourbase-t6-of3-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 3,
+            "pilot": false,
+            "run_id": "fourbase-t6-of3-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t6-of3-ss42-ts42.npz": {
+              "sha256": "1b4fcae585004c7b72a2a359c7153945fa1af62e422a85ac1c616411a45cc994",
+              "bytes": 339926
+            },
+            "predictions.npz": {
+              "sha256": "7923efb5c74cd8ccf57560d7c55f12e2211b1dee588a45828886cf5bc18dc363",
+              "bytes": 58667822
+            },
+            "completion.json": {
+              "sha256": "1c989a611508f8a0ec2d23d61983a3540e6d6d968b0b17b360581264c7ec3513",
+              "bytes": 10576
+            },
+            "run-manifest.json": {
+              "sha256": "7898af7bc2e6c8d393d790ab2f5bed08aecdaeab3a9b610cbf89dc506706c4fd",
+              "bytes": 586016
+            }
+          },
+          "static_weights": [
+            0.09932737375870963,
+            0.288526885564003,
+            0.004468583413011245,
+            0.6076771572642762
+          ],
+          "adaptive_near_weights": [
+            0.09922406373382364,
+            0.2885088690600706,
+            0.005523979044466366,
+            0.6067430881616394
+          ],
+          "adaptive_far_weights": [
+            0.09922406373382366,
+            0.2885088690600706,
+            0.0031965791962170324,
+            0.6090704880098887
+          ]
+        },
+        {
+          "run_id": "fourbase-t6-of4-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 4,
+            "pilot": false,
+            "run_id": "fourbase-t6-of4-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t6-of4-ss42-ts42.npz": {
+              "sha256": "1b8f10c4dbdfb28379cd7c46dc9a1031e2d8bc1f439b20c180c815f99944cbdc",
+              "bytes": 341223
+            },
+            "predictions.npz": {
+              "sha256": "dd3e13441774c8e9516ba8c67a3814cdcfb511f84acdca2657d738354a6142ce",
+              "bytes": 58776885
+            },
+            "completion.json": {
+              "sha256": "2769425f315c81d3a2ec83c572ffe5d1d14f314f3676a8193f1daf07cdc2505a",
+              "bytes": 10576
+            },
+            "run-manifest.json": {
+              "sha256": "210d2b6b09145c3aaa6673cf7e808f37d49f90788ff2ce203734b89752e83429",
+              "bytes": 579243
+            }
+          },
+          "static_weights": [
+            0.0,
+            0.19619230174560875,
+            0.04879202843553608,
+            0.7550156698188552
+          ],
+          "adaptive_near_weights": [
+            6.369687763352339e-19,
+            0.19636497227353433,
+            0.046882760138532764,
+            0.7567522675879329
+          ],
+          "adaptive_far_weights": [
+            3.0493186101154812e-18,
+            0.19636497227353433,
+            0.052086372277613334,
+            0.7515486554488523
+          ]
+        }
+      ]
+    },
+    "t33": {
+      "historical_metrics_source": {
+        "sha256": "63ea9720c57c4ea484050adde71067536a26ad0c7243dced099855a3542cb2d5",
+        "bytes": 1604
+      },
+      "development_checks": {
+        "registered_method": {
+          "replayed_r2": 0.3540066997292032,
+          "historical_r2": 0.35400669972920307
+        },
+        "mean_only_alone": {
+          "replayed_r2": 0.3705023071496567,
+          "historical_r2": 0.3705023071496567
+        },
+        "four_base_static_inner_fit": {
+          "replayed_r2": 0.37944781747600687,
+          "historical_r2": 0.37944781747600687
+        },
+        "four_base_adaptive_inner_fit": {
+          "replayed_r2": 0.37956215505874813,
+          "historical_r2": 0.37956215505874813
+        }
+      },
+      "jobs": [
+        {
+          "run_id": "fourbase-t33-of0-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 0,
+            "pilot": false,
+            "run_id": "fourbase-t33-of0-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t33-of0-ss42-ts42.npz": {
+              "sha256": "ce900269724e1f30fb60426263faaf9966ef4bb314e9d328e45f5a13143cba9a",
+              "bytes": 337686
+            },
+            "predictions.npz": {
+              "sha256": "dc3580c9f9f201abcb96f60d45428754db1d75cf7ecd170d5c5355d1564e48f4",
+              "bytes": 58761869
+            },
+            "completion.json": {
+              "sha256": "c6bd07f919ce99edc2fbdfc65d34cf3f74aea457d92db055f8cab00855a880b9",
+              "bytes": 10577
+            },
+            "run-manifest.json": {
+              "sha256": "9c11d0160c79159b9dcf8b2c722fae62a297d2a57573fe5c11dd250f8e977900",
+              "bytes": 558823
+            }
+          },
+          "static_weights": [
+            8.700722434196173e-18,
+            0.06915893656880867,
+            0.12847164301128614,
+            0.8023694204199053
+          ],
+          "adaptive_near_weights": [
+            1.3467823861343375e-18,
+            0.08028382846720292,
+            0.12119833351690712,
+            0.7985178380158899
+          ],
+          "adaptive_far_weights": [
+            6.651352688093995e-18,
+            0.057332779958755915,
+            0.13361391122488406,
+            0.80905330881636
+          ]
+        },
+        {
+          "run_id": "fourbase-t33-of1-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 1,
+            "pilot": false,
+            "run_id": "fourbase-t33-of1-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t33-of1-ss42-ts42.npz": {
+              "sha256": "6c9d9a4b9596beeb2c1c5d0553a2191bb34064102072c6ab8000cb638c04f825",
+              "bytes": 337391
+            },
+            "predictions.npz": {
+              "sha256": "d71c25f0c617dad30a29a00395e1d59a5170011d1f0d14b0b149456bdb1afdbf",
+              "bytes": 58752702
+            },
+            "completion.json": {
+              "sha256": "fa45e53f3b2979f617b84674b8e0bdf7ff89c98b4d0f681d4e95421ab9f2709f",
+              "bytes": 10577
+            },
+            "run-manifest.json": {
+              "sha256": "6313f321fd617a4ff06c56be946467827ac0f301b71d9a1e1dc21eeb00414d6d",
+              "bytes": 570031
+            }
+          },
+          "static_weights": [
+            4.580754178751256e-18,
+            0.11067243108034835,
+            0.09897549795447741,
+            0.7903520709651741
+          ],
+          "adaptive_near_weights": [
+            0.0,
+            0.11114033980989219,
+            0.08961002491536697,
+            0.7992496352747408
+          ],
+          "adaptive_far_weights": [
+            0.0,
+            0.1111403398098922,
+            0.10978647109279262,
+            0.7790731890973153
+          ]
+        },
+        {
+          "run_id": "fourbase-t33-of2-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 2,
+            "pilot": false,
+            "run_id": "fourbase-t33-of2-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t33-of2-ss42-ts42.npz": {
+              "sha256": "524f908e151123323e8391ef26a26ce618b99656fdb356d22538fa2f14e6e3b6",
+              "bytes": 340472
+            },
+            "predictions.npz": {
+              "sha256": "dba01e1069db392efe3a7040e9a5f92647aa91c1e10267d2caa41a3fdd2e39f8",
+              "bytes": 58827334
+            },
+            "completion.json": {
+              "sha256": "7c706567913288637c41d8437618d8a095f221ce64a1a1fdeef99bbcc5482368",
+              "bytes": 10577
+            },
+            "run-manifest.json": {
+              "sha256": "a372e134f698e4dc7cf836d70c9fb37ee48900b112c6845f5ca0bd785273bee1",
+              "bytes": 557934
+            }
+          },
+          "static_weights": [
+            3.2356658585114273e-19,
+            0.18281288861054606,
+            0.1270975239530299,
+            0.6900895874364241
+          ],
+          "adaptive_near_weights": [
+            0.0,
+            0.17309758666066397,
+            0.13151160583321006,
+            0.695390807506126
+          ],
+          "adaptive_far_weights": [
+            0.02259186024884322,
+            0.17309758666066397,
+            0.1234478219722611,
+            0.6808627311182317
+          ]
+        },
+        {
+          "run_id": "fourbase-t33-of3-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 3,
+            "pilot": false,
+            "run_id": "fourbase-t33-of3-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t33-of3-ss42-ts42.npz": {
+              "sha256": "887e3df25fb3c347f692c72faa5e46b1a886d94fd8a8f15da2d9e27f2f0d7e21",
+              "bytes": 341019
+            },
+            "predictions.npz": {
+              "sha256": "19fcdf0f6cc52ffbf6722f4c3db61871fc5c6aede956b24f748c09acaa71a2f0",
+              "bytes": 58781494
+            },
+            "completion.json": {
+              "sha256": "c0f234b815af62bb4588dcea805567cad3e63e51a1b1097c0f75dd81ef59a102",
+              "bytes": 10577
+            },
+            "run-manifest.json": {
+              "sha256": "2694d24a68e5e44812c1964f2673eb891ac0cffc5e6277ea6eec785ee007b5a1",
+              "bytes": 557570
+            }
+          },
+          "static_weights": [
+            0.06563086307719011,
+            0.0804111281860578,
+            0.15405002473717824,
+            0.6999079839995739
+          ],
+          "adaptive_near_weights": [
+            0.049652306724318286,
+            0.07979133181398403,
+            0.1599899164868866,
+            0.7105664449748111
+          ],
+          "adaptive_far_weights": [
+            0.08571914100497978,
+            0.07979133181398403,
+            0.14708272991789814,
+            0.687406797263138
+          ]
+        },
+        {
+          "run_id": "fourbase-t33-of4-ss42-ts42",
+          "arguments": {
+            "campaign_roster_digest_source": "command_line",
+            "campaign_roster_sha256": "28d25cc31b4c62428bd78fbab4893c82cf319134bcf61fa56a8a72d37bdd4576",
+            "device": "cuda:0",
+            "identity_percent": 30,
+            "outer_fold": 4,
+            "pilot": false,
+            "run_id": "fourbase-t33-of4-ss42-ts42",
+            "split_seed": 42,
+            "training_seed": 42
+          },
+          "artifacts": {
+            "fourbase-t33-of4-ss42-ts42.npz": {
+              "sha256": "a5b999e2971c44e613cb1ed822919f98942ae47b562e74ea66f8fb4797203187",
+              "bytes": 341019
+            },
+            "predictions.npz": {
+              "sha256": "0a4165bfe3f86b5612b4419b3cce6f438fb81b0186e9c9ffe938c9108bf2d1bf",
+              "bytes": 58859297
+            },
+            "completion.json": {
+              "sha256": "38b653c5ab16c5daa1e24a8b90ddf79f041adba80e092092132618e68b21f17d",
+              "bytes": 10577
+            },
+            "run-manifest.json": {
+              "sha256": "e5808a561e50c4dc6f79376ced705948a4bfaf834943a8b5e149335274803bbd",
+              "bytes": 557996
+            }
+          },
+          "static_weights": [
+            5.000882520589389e-18,
+            0.1200609405427675,
+            0.12270708911179606,
+            0.7572319703454365
+          ],
+          "adaptive_near_weights": [
+            5.824198545320569e-18,
+            0.11797748779606064,
+            0.12493263225134627,
+            0.7570898799525931
+          ],
+          "adaptive_far_weights": [
+            0.009217549835692711,
+            0.11302249121442949,
+            0.11879099707368826,
+            0.7589689618761895
+          ]
+        }
+      ]
+    }
+  },
+  "public_copy_note": "The machine name has been omitted from the public copy. Numerical fields are unchanged."
+}
