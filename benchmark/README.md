@@ -25,6 +25,7 @@ The raw replay checks the file identity, 258/183/75 rosters, 258-model historica
 | UniProt/Pfam representation | [Code, release metadata, match manifest, predictions and report](BiB_revision_20261209/Baseline/) |
 | ProtT5 neural mean head | [Protocol, code, all 45 fold receipts and out-of-fold predictions](BiB_revision_20261209/Neural/) |
 | 258/183 sensitivity and cross-model comparisons | [Original campaign and matched Ridge](BiB_revision_20261209/Temporal/) and [matched neural head](BiB_revision_20261209/Neural/Temporal/) |
+| 24Q4 errors by Pfam annotation count and sequence component size | [Supplementary Data 1, column definitions and reproduction command](stratified_errors/) |
 | Blinded feasibility checks for external CRISPR cohorts | [Protocols and dated decision summaries](eligibility/) |
 
 The eligibility folders contain the protocol and the decision record for each search. Additional working documents mentioned in the historical decision records, including donor crosswalks, are outside this distribution. Both 8 December 2026 searches stopped before independent outcome scoring. The 183-model subset was scored on 9 December 2026 as a within-DepMap sensitivity analysis.
