@@ -15,6 +15,18 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmark/replay_scores.py --raw
 
 The raw replay checks the file identity, 258/183/75 rosters, 258-model historical means and gene alignment. It reaggregates both temporal panels and verifies their gene-level mean outcomes and R². The 183 ModelIDs were absent from the full 24Q4 gene-effect matrix. All 258 were absent from the processed 1,103-model 24Q4 development panel. Both panels come from DepMap. [Source and freeze specification](BiB_revision_20261209/Temporal/PROTOCOL.md)
 
+## December 11 additions
+
+[Random split comparisons and portable replay](BiB_revision_20261211/heads/) cover ProtT5 Ridge, weighted cosine neighbours, the two-layer neural head and two direct-alignment controls. [Common-essential strata and GO enrichment](BiB_revision_20261211/biology/) include complete testing families and both models’ gene-level tail memberships. [Model rosters and distance to training genes](BiB_revision_20261211/methods/) document the 75/183 distinction and report scores for both heads in the same distance quartiles.
+
+Regenerate the four manuscript figures from the repository root.
+
+~~~sh
+python benchmark/figures/fig1_design.py
+python benchmark/figures/build_figures.py
+python benchmark/figures/make_scale_figure.py
+~~~
+
 ## Numerical records
 
 | Analysis | Protocol, source and data |

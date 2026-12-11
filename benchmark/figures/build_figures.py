@@ -1,6 +1,5 @@
 """Render Figures 2 and 4 from the accompanying tab-separated source data."""
 import csv
-import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -8,7 +7,6 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.ticker import MultipleLocator, StrMethodFormatter
 
 OUT = Path(__file__).resolve().parent
@@ -67,16 +65,15 @@ def benchmark():
         ("r2_component", "r2_random", "delta_r2", "ci95_lower", "ci95_upper"),
     )
     rows_a, rows_b, rows_c, rows_d = ([row for row in rows if row["panel"] == panel] for panel in "ABCD")
-    split_counts = rows_a[0]
     match_counts = rows_c[0]
-    fig, axs = plt.subplots(2, 2, figsize=(13.5, 8.6))
+    fig, axs = plt.subplots(2, 2, figsize=(13.5, 9.3))
     fig.subplots_adjust(left=0.216, right=0.957, top=0.785, bottom=0.129, hspace=0.89, wspace=0.63)
     stamp_figure(
         fig, "Gene-mean prediction under different split and feature choices",
         "DepMap 24Q4 · 1,103 cell models · gene-mean Chronos score",
     )
     a, b, c, d = axs.flat
-    split_sizes = f"{split_counts['n_genes']:,} genes · {split_counts['n_components']:,} sequence components"
+    split_sizes = "17,768 genes for ESM-2 and composition · 17,765 for ProtT5"
     matched_sizes = f"{match_counts['n_genes']:,} genes · {match_counts['n_components']:,} sequence components"
     bench_axis(a, "A   Split sensitivity", split_sizes, "Absolute out-of-fold R²", 0.10)
     bench_axis(b, "B   Matched split differences", "Rows aligned with panel A", "Random minus component R²", 0.01)
@@ -97,12 +94,12 @@ def benchmark():
     )
     a.set_yticks(range(len(rows_a)), [row["display_label"] for row in rows_a])
     a.set_ylim(len(rows_a) - 0.45, -0.55)
-    a.set_xlim(0, 0.405)
+    a.set_xlim(0, 0.50)
 
     plot_intervals(b, rows_b, PLUM)
     b.set_yticks(range(len(rows_b)), [])
     b.set_ylim(a.get_ylim())
-    b.set_xlim(-0.003, 0.041)
+    b.set_xlim(-0.003, 0.055)
 
     for index, row in enumerate(rows_c):
         score = row["r2_component"]
@@ -110,7 +107,7 @@ def benchmark():
         c.scatter(score, index, s=40, color=TEAL, linewidths=0, zorder=3)
     c.set_yticks(range(len(rows_c)), [row["display_label"] for row in rows_c])
     c.set_ylim(len(rows_c) - 0.42, -0.58)
-    c.set_xlim(a.get_xlim())
+    c.set_xlim(0, 0.405)
 
     plot_intervals(d, rows_d, PLUM)
     d.set_yticks(range(len(rows_d)), [row["display_label"] for row in rows_d])
@@ -119,7 +116,7 @@ def benchmark():
     fig.text(
         0.04, 0.072,
         "Absolute R² is shown as a point estimate. Differences use paired 95% intervals from 5,000 sequence-component bootstrap draws.\n"
-        "Panels A–B and C–D use separate cohorts and fits. In panel D, composition includes dipeptides, amino-acid composition and length.\n"
+        "Panels C–D compare Ridge on the same 17,765 genes. Composition includes dipeptides, amino-acid composition and length.\n"
         "The 8M recipes with and without composition in panel A use different feature preprocessing.",
         fontsize=9, color=MUTED, linespacing=1.4, va="top",
     )
@@ -127,84 +124,72 @@ def benchmark():
 
 
 def go_plot():
-    rows = read_plot_data(
-        "go_s10_plot_data.tsv", ("selected_with_term", "selected_total"),
-        ("signed_log2_odds_ratio", "neg_log10_bh_q"),
-    )
-    fig, axes = plt.subplots(1, 2, figsize=(16.3, 9.3))
-    fig.subplots_adjust(left=0.236, right=0.965, top=0.798, bottom=0.224, wspace=1.03)
-    stamp_figure(
-        fig, "GO biological processes in the largest gene-mean errors",
-        "DepMap 24Q4 · 17,768 residuals · 15,898 genes with GO BP annotation · 30 entries from Table S10",
-    )
-    cmap = LinearSegmentedColormap.from_list("q_value", ["#8eabb8", "#408786", "#51417e"])
-    scaled_q = Normalize(0, 38)
-    collections = []
-    axis_specs = (
-        ("underpredicted", "A   Negative residuals", "Stronger predicted dependency", (-6.25, 0.1)),
-        ("overpredicted", "B   Positive residuals", "Weaker predicted dependency", (-0.1, 6.25)),
-    )
-    for ax, (key, title, description, xlim) in zip(axes, axis_specs):
-        terms = [row for row in rows if row["tail"] == key]
-        assert len({row["selected_total"] for row in terms}) == 1
-        annotated = terms[0]["selected_total"]
-        ax.set_title(title, loc="left", pad=31, color=INK, fontsize=13, weight="bold")
-        ax.text(
-            0, 1.037, f"{description}  ·  {annotated}/500 annotated",
-            transform=ax.transAxes, color=MUTED, fontsize=9.5,
-        )
-        for index in range(0, len(terms), 2):
-            ax.axhspan(index - 0.5, index + 0.5, color="#f1f5f6", alpha=0.75, zorder=0)
-        dots = ax.scatter(
-            [row["signed_log2_odds_ratio"] for row in terms],
-            range(len(terms)),
-            s=[4.4 * row["selected_with_term"] for row in terms],
-            c=[row["neg_log10_bh_q"] for row in terms],
-            cmap=cmap, norm=scaled_q, edgecolors=INK, linewidths=0.55, zorder=3,
-        )
-        collections.append(dots)
-        ax.axvline(0, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
-        ax.set_xlim(xlim)
-        ax.set_ylim(len(terms) - 0.46, -0.54)
-        ax.set_yticks(
-            range(len(terms)), [textwrap.fill(row["go_name"], width=43) for row in terms],
-            fontsize=9.1,
-        )
-        ax.tick_params(axis="y", length=0, pad=8)
-        ax.xaxis.set_major_locator(MultipleLocator(2))
-        ax.set_xlabel("Signed log₂(odds ratio)", labelpad=8)
+    with (OUT / "go_matched_plot_data.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    styles = [("8M three-base", TEAL, "o"), ("ProtT5 MLP", PLUM, "D")]
+    fig = plt.figure(figsize=(7.75, 4.85))
+    fig.subplots_adjust(left=.30, right=.98, bottom=.12, top=.90, hspace=.60, wspace=.10)
+    grid = fig.add_gridspec(2, 2, width_ratios=[1.15, 1.12])
+    for panel, (direction, heading) in enumerate([
+        ("negative", "A   Stronger predicted dependency"),
+        ("positive", "B   Weaker predicted dependency"),
+    ]):
+        panel_rows = [row for row in rows if row["direction"] == direction]
+        terms = list(dict.fromkeys(row["go_id"] for row in panel_rows))
+        lookup = {(row["go_id"], row["model"]): row for row in panel_rows}
+        ax = fig.add_subplot(grid[panel, 0])
+        table = fig.add_subplot(grid[panel, 1])
+        fig.text(.035, ax.get_position().y1+.041, heading, fontsize=10.5,
+                 weight="bold", color=INK, va="bottom")
+        positions = list(range(len(terms)))
+        n_by_model = {}
+        for j, (model, color, marker) in enumerate(styles):
+            n_by_model[model], = {int(r["selected_total"]) for r in panel_rows if r["model"] == model}
+            for y, term in enumerate(terms):
+                r = lookup[(term, model)]
+                q = float(r["q_value"])
+                y_point = y + (j-.5)*.36
+                ax.scatter(float(r["odds_ratio"]), y_point, marker=marker, s=27,
+                           facecolor=color if q < .05 else "white", edgecolor=color,
+                           linewidth=1.1, zorder=3)
+                table.text(.025+.50*j, y, f"{r['selected_with_term']:>2}   {q:.1e}" if q < .01
+                           else f"{r['selected_with_term']:>2}   {q:.3f}",
+                           fontsize=7.3, color=INK, va="center", family="DejaVu Sans Mono")
+            table.text(.025+.50*j, 1.035, f"{model}\n$n$ / {n_by_model[model]}     BH $q$",
+                       transform=table.transAxes, fontsize=7.25, color=color, weight="bold",
+                       ha="left", va="bottom", linespacing=1.12)
+        for axis in (ax, table):
+            axis.set_ylim(len(terms)-.45, -.55)
+            for y in positions[::2]:
+                axis.axhspan(y-.46, y+.46, color="#F1F5F6", lw=0, zorder=0)
+        ax.set_xscale("log", base=2)
+        ax.set_xlim(.85, 58)
+        ax.set_xticks([1, 2, 4, 8, 16, 32], ["1", "2", "4", "8", "16", "32"])
+        ax.set_yticks(positions, [lookup[(term, styles[0][0])]["go_name"] for term in terms],
+                      fontsize=7.7)
+        ax.tick_params(axis="y", pad=10, length=0)
+        ax.tick_params(axis="x", labelsize=7, pad=2, length=2)
+        ax.grid(axis="x", color=GRID, lw=.6)
+        ax.set_axisbelow(True)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.spines["bottom"].set_color(GRID)
-        ax.grid(axis="x", color=GRID, linewidth=0.8)
-        ax.set_axisbelow(True)
-
-    cax = fig.add_axes([0.247, 0.121, 0.178, 0.015])
-    colorbar = fig.colorbar(collections[0], cax=cax, orientation="horizontal", ticks=[0, 10, 20, 30, 38])
-    colorbar.outline.set_visible(False)
-    colorbar.ax.tick_params(length=2, color=MUTED, labelsize=8)
-    fig.text(0.234, 0.129, "−log₁₀(BH q)", color=MUTED, fontsize=9, ha="right", va="center")
-    hits = [5, 20, 50]
-    handles = [
-        axes[0].scatter([], [], s=4.4 * hit, color="#8eabb8", edgecolor=INK, linewidths=0.55)
-        for hit in hits
-    ]
-    fig.legend(
-        handles, [str(hit) for hit in hits], title="Annotated tail genes with term",
-        frameon=False, loc="center", bbox_to_anchor=(0.768, 0.131), ncol=3, fontsize=9,
-        title_fontsize=9, handletextpad=0.3, columnspacing=1.8,
-    )
-    fig.text(
-        0.04, 0.069,
-        "Residual = predicted minus observed Chronos. The sign marks the residual tail. Odds ratios compare that tail with other annotated genes.\n"
-        "One-sided Fisher enrichment. Benjamini–Hochberg adjustment was applied within each tail across all eligible tested terms before Table S10 selection.",
-        fontsize=9, color=MUTED, linespacing=1.45, va="top",
-    )
+        table.set_xlim(0, 1)
+        table.axis("off")
+        if panel == 1:
+            ax.set_xlabel("Enrichment odds ratio (log scale)", fontsize=8)
+    from matplotlib.lines import Line2D
+    keys = [Line2D([], [], marker=marker, lw=0, color=color, label=name, markersize=5)
+            for name, color, marker in styles]
+    keys.append(Line2D([], [], marker="D", lw=0, color=PLUM, markerfacecolor="white",
+                       label="Open symbol, BH q ≥ 0.05", markersize=5))
+    fig.legend(handles=keys, loc="lower center", bbox_to_anchor=(.5, -.004), ncol=3,
+               frameon=False, fontsize=7.2, columnspacing=1.4, handletextpad=.25)
     save(fig, "go_bp")
 
 
 def save(fig, stem):
     for extension in ("pdf", "png"):
-        fig.savefig(OUT / f"{stem}.{extension}", dpi=220, facecolor="white")
+        fig.savefig(OUT / f"{stem}.{extension}", dpi=320, facecolor="white")
     plt.close(fig)
 
 
