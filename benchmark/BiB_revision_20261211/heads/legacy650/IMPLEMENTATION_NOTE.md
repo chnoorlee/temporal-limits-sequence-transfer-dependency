@@ -1,0 +1,3 @@
+# Implementation clarification, 11 December 2026
+
+The 45-fit protocol specifies reuse of the 24Q4 ProtT5 S21 neural head. In that protocol the phrase “training-only feature standardization” misdescribes the archived MLP implementation. Both matched MLPs use per-protein L2 normalization of the embedding, float32 input and a hidden LayerNorm. They do not apply feature-wise z-scoring. Training-only feature standardization belongs to the Ridge comparison. The original protocol, the model code, hyperparameters and running fits are unchanged. This clarification was recorded during fitting, before scoring the complete grid.

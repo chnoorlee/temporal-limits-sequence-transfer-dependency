@@ -1,0 +1,7 @@
+# Retrospective transfer of matched ESM-2 and ProtT5 neural predictions
+
+Across 258 models the consensus R² was 0.379 for ESM-2 and 0.451 for ProtT5, with a paired difference of 0.071 (95% interval 0.054–0.087). On the subset of 183 models the scores were 0.378 and 0.447, with a paired difference of 0.069 (95% interval 0.052–0.085).
+
+The 26Q3 evaluation scores fixed predictions for genes evaluated by component holdout in 24Q4. The 258 models were outside the development cohort. Of these, 183 were also absent from the full 24Q4 gene-effect matrix. Each panel includes genes with finite gene effects in at least 80% of its models, giving 17,067 and 17,489 matched genes, respectively. These are overlapping panels within the same screening program. The 26Q3 targets and earlier ProtT5 results were known when this comparison was designed. [Protocol](PROTOCOL.md) · [Prediction registration](predictions_lock.json)
+
+Run `python score.py replay` from this directory in a checkout with the benchmark directory structure intact (Python 3.11+, NumPy and SciPy). The command reads the [fixed OOF predictions](../esm650/oof_predictions.npz) and the [original temporal targets and references](../../../BiB_revision_20261209/Neural/Temporal/). It checks the common fold-training references and earlier ProtT5 results, then recomputes the pooled scores, all nine seed-pair metrics and the 5,000-draw paired component interval for each panel. [Full results](scores.json)

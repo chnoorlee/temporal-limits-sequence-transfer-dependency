@@ -37,6 +37,9 @@ python benchmark/figures/make_scale_figure.py
 | Three-split 24Q4 ESM-2 Ridge scale sensitivity on the matched S18 cohort | [Four-scale predictions, tuning records and paired interval replay](scale_ridge/) |
 | UniProt/Pfam representation | [Code, release metadata, match manifest, predictions and report](BiB_revision_20261209/Baseline/) |
 | ProtT5 neural mean head | [Protocol, code, all 45 fold receipts and out-of-fold predictions](BiB_revision_20261209/Neural/) |
+| ESM-2 650M cosine nearest neighbours under random and component splits | [Nested validation selections, predictions and paired interval replay](BiB_revision_20261211/heads/knn650/) |
+| Matched ESM-2 650M and ProtT5 neural heads on 24Q4 and both 26Q3 panels | [Component-disjoint training grid](BiB_revision_20261211/heads/esm650/) and [retrospective fixed-prediction scoring](BiB_revision_20261211/heads/temporal650/) |
+| Matched neural heads on 24Q4, historical mean-pooled ESM-2 650M versus ProtT5 | [45 component-held-out fits, per-seed results and score replay](BiB_revision_20261211/heads/legacy650/) |
 | 258/183 sensitivity and cross-model comparisons | [Original campaign and matched Ridge](BiB_revision_20261209/Temporal/) and [matched neural head](BiB_revision_20261209/Neural/Temporal/) |
 | 24Q4 errors by Pfam annotation count and sequence component size | [Supplementary Data 1, column definitions and reproduction command](stratified_errors/) |
 | Blinded feasibility checks for external CRISPR cohorts | [Protocols and dated decision summaries](eligibility/) |

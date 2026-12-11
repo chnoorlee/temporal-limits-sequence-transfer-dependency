@@ -1,0 +1,55 @@
+{
+  "source_manifest_sha256": "e047ba2ff0d832d66da382d171a582b4a8b3bc1b25f4eb42d2b63f5b6b3e907a",
+  "source_schema": "DepPLM-esm-embedding-v1",
+  "created_utc": "2026-10-17T03:47:59Z",
+  "model": {
+    "repository": "facebook/esm2_t33_650M_UR50D",
+    "model_revision": "08e4846e537177426273712802403f7ba8261b6c",
+    "tokenizer_revision": "08e4846e537177426273712802403f7ba8261b6c",
+    "model_class": "EsmModel",
+    "tokenizer_class": "EsmTokenizer"
+  },
+  "generation": {
+    "batch_size_chunks": 8,
+    "long_protein_behavior": "all residues represented; overlap duplicates receive inverse coverage weights so every original residue has total weight one",
+    "maximum_residues_per_window": 1022,
+    "output_dtype": "float32",
+    "output_shape": [
+      17768,
+      1280
+    ],
+    "overlap_residues": 128,
+    "padding_tokens_excluded": true,
+    "pooling": "inverse-coverage-weighted arithmetic mean of residue hidden states across deterministic overlapping windows",
+    "recommended_for_primary_analysis": true,
+    "special_tokens_excluded": true,
+    "strategy": "chunked",
+    "stride_residues": 894,
+    "truncation_enabled_in_tokenizer": false
+  },
+  "generator_sha256": "8a34c0470577135b67ebb0d4f38a833c78c08590463a6693a97582cf8e8f3282",
+  "input_fasta_sha256": "c2859d727d1fc8ac4fd7b2bb42b1970d196eb6592586770d0749985d8f863c9a",
+  "sequence_names_sha256": "8ef4a2027b88c132ba4c020f56b8bfbf5907308f364d08a3f9fdc643fed11e45",
+  "sequence_order_and_content_sha256": "4c5c676cf1b8f935bb6973e8d536eee43026c2ac05549bccabc3fbc1f39f626c",
+  "input_sequence_statistics": {
+    "fraction_sequences_longer_than_window": 0.12111661413777577,
+    "long_sequence_names_sha256": "f611e80b719b7a0bdcce4c28198909591a0f1d02ef3dbae950224f7aff6bc543",
+    "maximum_length_residues": 34350,
+    "median_length_residues": 440.0,
+    "minimum_length_residues": 25,
+    "n_sequences": 17768,
+    "n_sequences_longer_than_window": 2152
+  },
+  "outputs": {
+    "embeddings": {
+      "filename": "esm2_t33_650M_residue_chunked.npy",
+      "bytes": 90972288,
+      "sha256": "adc4df757c00b97cf09f65dee39918a6d7b30d8a84adff50782958090637f717"
+    },
+    "names": {
+      "filename": "esm2_t33_650M_residue_chunked.names.txt",
+      "bytes": 113021,
+      "sha256": "0ec8b13f99cafd082da85f6fe0e086076d26bbc99878395caad9cf5a43128398"
+    }
+  }
+}
