@@ -9,6 +9,10 @@ Code and derived data for the 24Q4 component-holdout benchmark and the 26Q3 temp
 - [Software citation and fixed version](CITATION.md)
 - [Historical ESM-2 campaign](results/campaign/) and [evaluation protocols](protocols/)
 
+## Correction and reproducible interval checks, 13 December 2026
+
+The tagged archive reports n_genes as 1 in three single-seed ESM-2 scale summaries (8M, 35M, 150M). Each used 17,768 genes in 11,577 components. Replaying all 20 original prediction archives changed only these three count fields. The [correction record, per-gene statistics and independent calculation](benchmark/scale_audit/) reproduce the published scale contrasts and include new cell-residual diagnostics at four sizes. The original tag and Zenodo version remain unchanged.
+
 ## Data and licensing
 
 The authors' code is available under the [MIT License](LICENSE). Author-generated derived artifacts are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) subject to the original data providers' terms. UniProt records and Pfam cross-references retain their original attribution. Raw DepMap matrices are available from the provider. The benchmark includes gene-level aggregates and public DepMap ModelIDs used to define the temporal panels. External donor linkage records are excluded.
