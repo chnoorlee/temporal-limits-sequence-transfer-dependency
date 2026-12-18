@@ -1,8 +1,12 @@
 # A homology-controlled benchmark of protein sequence models for cancer dependency prediction
 
+**[v1.8.0 evaluation supplement](benchmark/evaluation/)** · [Download scripts and derived results](https://github.com/chnoorlee/temporal-limits-sequence-transfer-dependency/releases/tag/v1.8.0)
+
+This version adds the expanded regularization search, gene ranking at specified budgets, transfer on identical genes and tests with held-out sequence components and donors. The earlier Zenodo DOI covers the base benchmark only. Consult the [evaluation guide](benchmark/evaluation/README.md) before comparing historical and updated estimates.
+
 Code and derived data for the 24Q4 component-holdout benchmark and the 26Q3 temporal transfer analyses. This release includes gene-level predictions and the frozen reference used in each out-of-sample R² denominator.
 
-- [Permanent archive of the code and data on Zenodo](https://doi.org/10.5281/zenodo.25123270)
+- [Zenodo archive of the underlying v1.7.0 data and code](https://doi.org/10.5281/zenodo.25123270)
 - [Download v1.7.0-reproducibility embeddings and supplementary data](https://github.com/chnoorlee/temporal-limits-sequence-transfer-dependency/releases/tag/v1.7.0-reproducibility)
 - [Check file hashes, identify input arrays and refit ensemble weights](benchmark/supplements/)
 - [Reproduce the scores, figures and cohort comparisons](benchmark/README.md)
